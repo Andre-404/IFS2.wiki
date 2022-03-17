@@ -67,3 +67,45 @@ class klass{
 var instance = klass(8);
 ```
 
+# Statements
+There are 12 different types of statements, and they can be either single or multi line.
+
+## Print statement
+
+Keyword `print` followed by a expression and `;`. Example:
+```
+print "Hello world";
+print "Hello" + " world";
+```
+
+## Expression statement
+
+A expression followed by `;`. Example:
+```
+functionCall();
+a = 1;
+```
+
+## Block statement
+
+A `{` followed by 0 or more declarations or statements, and ending with `}`. A block creates a new scope. Example:
+```
+{
+   var localVar = 0;
+   print localVar;
+}
+localVar = 0; //error! localVar isn't defined
+```
+
+## If statement
+
+`if` keyword followed by a parenthesized expression and a statement, can optionally be followed by a `else` keyword. Example:
+```
+if(true) print "Evaluated to true";
+else if(false){
+    var local = "Evaluated to false";
+    print local;
+}
+```
+
+## While statement
