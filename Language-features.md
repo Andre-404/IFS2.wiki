@@ -109,6 +109,7 @@ else if(false){
 ```
 
 ## While statement
+
 `while` keyword followed by a parenthesized expression and a statement. Example:
 ```
 while(true){
@@ -117,9 +118,11 @@ while(true){
 ```
 
 ## For and foreach statements
+
 Both of these constructs start with the keyword `for` but are differentiated by what is contained inside the parentheses.
 
 ### For statement
+
 Inside the parentheses are 3 expressions, all of which are optional. Those 3 are, in order: initializer, condition and increment. Example:
 ```
 //Standard for loop
@@ -151,6 +154,7 @@ for(;;){
 It's important to note that the last 3 for loops are all considered dead loops, as they have no exit condition.
 
 ### Foreach statement
+
 A foreach loop is used in conjunction with a used defined collection that has defined a `begin` method, which must return a instance that has a defined a `next` method and has a property called `current`. The `next` method must return false if the loop should end, and true otherwise. Example:
 ```
 class iterator{
@@ -183,4 +187,66 @@ for(var element : array){
 5
 9
 8
+```
+
+## Switch statement
+
+`switch` keyword followed by `{` then 0 or more cases and ending with `}`. Fallthrough will happen if a case doesn't end with a break statement. Example:
+```
+var c = "a";
+switch(c){
+    case "a"://fallthrough
+    case "b"{
+        print letter is either a or b";
+        break;
+    }
+}
+```
+
+### Case
+
+Can only appear in a switch statement, `case` keyword followed by either a number or a string and then `:`, followed by 0 or more statements. Statements will be parsed until `}`, `case` or `default` token is found. `default` is a special case whose code will be ran if the value being checked doesn't match any of the defined cases. Example:
+```
+var c = "a";
+switch(c){
+    case "a"://fallthrough
+    case "b"{
+        print "letter is either a or b";
+        break;
+    }
+    case "c":
+        print "letter is c";
+        break;
+    default:
+        print "letter not recognized";
+        break;
+}
+```
+
+## Break statement
+
+Keyword `break` followed by `;`. Used in loops or switch statements. Inside of loops it will end the loop when executed, and when encountered in a switch statement it will skip to the end of the switch. Example:
+```
+for(var i = 0; i < 10; i++){
+    if(i%2 == 0) break;
+}
+
+switch(5){
+    case 5:
+        print 5;
+        break;
+    //this won't be printed since break jumps to the end of the switch statement
+    case 6: print 6;
+}
+```
+
+## Continue statement 
+
+Keyword `continue` followed by `;`. Used for skipping to the next iteration of a loop. Example:
+```
+//prints all uneven numbers between 0 and 10
+for(int i = 0; i < 10; i++){
+    if(i%2 == 0) continue;
+    print i;
+}
 ```
