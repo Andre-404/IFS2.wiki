@@ -4,3 +4,5 @@ IFS2 is a JS like language that was made to better understand the inner workings
 * Classes and methods
 * Functions and closures 
 * [Fibers](https://en.wikipedia.org/wiki/Fiber_(computer_science))
+* Macros and function like macros
+You can learn more about how to utilize these concepts in IFS2 and their respective syntax [here](https://github.com/Andre-404/IFS2/wiki/Syntax).
