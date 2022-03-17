@@ -51,7 +51,8 @@ class child : parent{
         //calls the parent constructor
         super.parent();
     }
-}```
+}
+```
 
 ### Methods
 
