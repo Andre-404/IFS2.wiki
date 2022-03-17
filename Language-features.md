@@ -7,7 +7,7 @@ A IFS2 program is made up of a `main.ifs` file and 0 or more files ending with a
 In IFS2 there are 3 different types of declarations: variable, function and class declarations.
 
 ## Variable declaration
-A variable declaration consists of the keyword `var` followed by a identifier that starts with one of following characters: [A-Z][a-z][_], and can contain [A-Z][a-z][_][0-9] characters after the first one. There are 2 kinds of variable declarations, module scope and local scope.
+A variable declaration consists of the keyword `var` followed by a identifier that starts with one of following characters: [A-Z][a-z][\_], and can contain [A-Z][a-z][\_][0-9] characters after the first one. There are 2 kinds of variable declarations, module scope and local scope.
 
 ### Module scope variables
 
