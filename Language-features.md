@@ -109,3 +109,78 @@ else if(false){
 ```
 
 ## While statement
+`while` keyword followed by a parenthesized expression and a statement. Example:
+```
+while(true){
+    print "Inside a loop!";
+}
+```
+
+## For and foreach statements
+Both of these constructs start with the keyword `for` but are differentiated by what is contained inside the parentheses.
+
+### For statement
+Inside the parentheses are 3 expressions, all of which are optional. Those 3 are, in order: initializer, condition and increment. Example:
+```
+//Standard for loop
+for(var i = 0; i < 10; i++){
+   print i;
+}
+
+//initializer is omitted 
+var i = 0;
+for(; i < 10; i++){
+    print i;
+}
+
+//if the condition is omitted, it always evaluates to true
+for(var i = 0;;i++){
+   print i;
+}
+
+//increment is omitted
+for(var i = 0; i < 10;){
+    print i;
+}
+
+//everything omitted, this is the same as a while(true) loop
+for(;;){
+
+}
+```
+It's important to note that the last 3 for loops are all considered dead loops, as they have no exit condition.
+
+### Foreach statement
+A foreach loop is used in conjunction with a used defined collection that has defined a `begin` method, which must return a instance that has a defined a `next` method and has a property called `current`. The `next` method must return false if the loop should end, and true otherwise. Example:
+```
+class iterator{
+    iterator(array){
+        this.collection = array;
+        this.current = nil;
+        this.index = 0;
+    }
+    next(){
+        if(index >= arrayLength(this.collection)){
+            return false;
+        }
+        this.current = this.collection[index ++];
+        return true;
+    }
+}
+class arrayClass{
+    arrayClass(array){
+        this.arr = array;
+    }
+    begin(){
+        return iterator(this.arr);
+    }
+} 
+var array = arrayClass([5, 9, 8]);
+for(var element : array){
+    print element;
+}
+//Output:
+5
+9
+8
+```
