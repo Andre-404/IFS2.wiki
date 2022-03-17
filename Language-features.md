@@ -250,3 +250,21 @@ for(int i = 0; i < 10; i++){
     print i;
 }
 ```
+
+## Return statement
+
+Keyword `return` followed by either a expression and `;`, or just `;`. Used for returning values from functions, if the expression is omitted it will return `nil`. Example:
+```
+func add(num1, num2){
+    return num1 + num2;
+}
+
+func mult(num1, num2){
+    return;//returns nil
+}
+
+var result = add(5, 1);
+print result;
+//Output:
+//6
+```
