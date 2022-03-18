@@ -294,21 +294,22 @@ print test::add(5, 7);//:: is the scope resolution operator, it's used to access
 ## Operators
 
 Here are all operators implemented in IFS2, from lowest to highest priority:
-*`= += -= *= /= %= &= |= ^=`
-*`?:`
-*`or` or `||`
-*`and` or `&&`
-*`|`
-*`^`
-*`&`
-*`== !=`
-*`< > >= <=`
-*`<< >>`
-*`+ -`
-*`* / %` 
-*`~ - !`
-*`++ -- `
-*`::`
+
+* `= += -= *= /= %= &= |= ^=`
+* `?:`
+* `or` or `||`
+* `and` or `&&`
+* `|`
+* `^`
+* `&`
+* `== !=`
+* `< > >= <=`
+* `<< >>`
+* `+ -`
+* `* / %` 
+* `~ - !`
+* `++ -- `
+* `::`
 
 ## Fibers
 
