@@ -1,3 +1,5 @@
+
+***
 # Program structure
 
 A IFS2 program is made up of a `main.ifs` file and 0 or more files ending with a `.ifs` extension. Each file is made up of 1 or more lines which can contain either declarations or statements. The delimiter `;` is used at the end of each declaration/statement.
@@ -292,21 +294,21 @@ print test::add(5, 7);//:: is the scope resolution operator, it's used to access
 ## Operators
 
 Here are all operators implemented in IFS2, from lowest to highest priority:
-`= += -= *= /= %= &= |= ^=`\n
-`?:`\n
-`or` or `||`\n
-`and` or `&&`\n
-`|`\n
-`^`\n
-`&`\n
-`== !=`\n
-`< > >= <=`\n 
-`<< >>`\n
-`+ -`\n
-`* / %` 
-`~ - !`
-`++ -- `
-`::`
+*`= += -= *= /= %= &= |= ^=`
+*`?:`
+*`or` or `||`
+*`and` or `&&`
+*`|`
+*`^`
+*`&`
+*`== !=`
+*`< > >= <=`
+*`<< >>`
+*`+ -`
+*`* / %` 
+*`~ - !`
+*`++ -- `
+*`::`
 
 ## Fibers
 
