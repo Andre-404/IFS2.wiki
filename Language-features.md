@@ -268,3 +268,98 @@ print result;
 //Output:
 //6
 ```
+
+## Import statement
+
+Keyword `import` followed by the path(relative to the `main.ifs` file) to the file you wish to import. The imported module will have the same name as the file it's contained in. Example:
+```
+//In test.ifs
+func add(num1, num2){
+    return num1 + num2;
+}
+
+//In main.ifs
+import "test"//the file 'test.ifs' is in the same folder as 'main.ifs'
+
+print test::add(5, 7);//:: is the scope resolution operator, it's used to access functions and variables declared in another module
+
+//Output:
+//12
+```
+
+# Expressions
+
+## Operators
+
+Here are all operators implemented in IFS2, from lowest to highest priority:
+`= += -= *= /= %= &= |= ^=`
+`?:`
+`or` or `||`
+`and` or `&&`
+`|`
+`^`
+`&` 
+`== !=`
+`< > >= <=` 
+`<< >>` 
+`+ -` 
+`* / %` 
+`~ - !`
+`++ -- `
+`::`
+
+## Fibers
+
+IFS2 provides 3 keywords to deal with fibers: `fiber`, `run` and `yield`.
+
+### Keyword `fiber`
+
+To create a fiber we use the `fiber` keyword followed by 0 or more parenthesized arguments. Example:
+```
+var fib = fiber(param1, param2){
+    var temp = param1 + param2;      
+}
+```
+
+### Keyword `run`
+
+In order to switch to another fiber(and in doing so pause the current one) we use the keyword `run` followed by the fiber we want to run and any parameters, when first starting a fiber we need to pass the same amount of arguments as the amount of parameters that are defined when we created that fiber. Note that trying to run a fiber that has finished executing will return `nil`. Example:
+```
+var fib = fiber(param1, param2){
+    var temp = param1 + param2;
+    yield temp;
+}
+
+var fromFiber = run(fib, 10, 20);//correct, we have passed the required number of arguments
+print fromFiber;//30
+fromFiber = run(fib);//we don't pass any value since the fiber has already started executing, but since it has also finished execution, it returns nil
+print fromFiber;//nil
+```
+
+### Keyword `yield`
+
+In order to switch back to a previous fiber(and optionally transfer some value to the fiber we're switching back to) we use yield. Using `yield;` will transfer `nil` to the fiber that's being yielded to. Yield can also be used to pass a value to a resuming fiber. Example:
+```
+var fib = fiber(param1, param2){
+    var temp = param1 + param2;
+    var temp2 = yield temp;
+    yield temp + temp2;
+}
+
+var fromFiber = run(fib, 10, 20);
+//fromFiber is now 30
+fromFiber = run(fib, 10);
+//fromFiber is now 40
+```
+Special care needs to be taken when resuming a fiber, as running a fiber without passing any value when it's expected can result in undefined behavior. Example:
+```
+var fib = fiber(param1, param2){
+    var temp = param1 + param2;
+    var temp2 = yield temp;
+    yield temp + temp2;
+}
+
+var fromFiber = run(fib, 10, 20);
+//fromFiber is now 30
+fromFiber = run(fib);//error! temp2 now becomes nil and the next line of code in the fiber will attempt to add 30 and nil, resulting in a runtime error
+```
