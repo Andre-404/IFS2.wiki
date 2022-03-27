@@ -4,7 +4,7 @@ IFS standard library offers a variety of features, here are all of them:
 
 ## IO
 
-`**input()**`
+**`input()`**
 
 `returns: input as string`
 
