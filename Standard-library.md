@@ -87,3 +87,5 @@ returns: `Square of provided number`
 ### **`sqrt(number)`**
 
 returns: `Square root of provided number`
+
+
