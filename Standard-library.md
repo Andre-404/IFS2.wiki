@@ -6,17 +6,17 @@ IFS standard library offers a variety of features, here are all of them:
 
 ### **`input()`**
 
-`returns: input as string`
+returns: input as string
 
 ## Math functions
 
 ### **`floor(number)`**
 
-`returns: number rounded to the lower whole integer`
+returns: number rounded to the lower whole integer
 
 ### **`ceil(number)`**
 
-`returns: number rounded to the higher whole integer`
+returns: number rounded to the higher whole integer
 
 
 
