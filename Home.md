@@ -1,4 +1,4 @@
-# IFS2https://github.com/Andre-404/IFS2/wiki/_new
+# IFS2
 
 IFS2 is a JS like language that was made to better understand the inner workings of languages and how compilers and VMs function. It supports a wide variety of features including:
 * Classes and methods
