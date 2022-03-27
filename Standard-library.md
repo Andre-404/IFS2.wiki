@@ -22,7 +22,7 @@ returns: `number rounded to the higher whole integer`
 
 returns: `rounded number`
 
-_note: the following 3 function have a variable number of arguments. _
+_note: the following 3 function have a variable number of arguments._
 
 ### **`max(num1, num2, num3, ...)`**
 
